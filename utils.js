@@ -3,11 +3,17 @@ export function createId() {
 }
 
 export async function fetchWeatherByCoords(lat, lon, unit = "metric") {
-  const apiKey = "demo"; // Replace with your OpenWeather API key
   const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`;
 
   const res = await fetch(url);
+  if (!res.ok) {
+    throw new Error("Unable to fetch weather data.");
+  }
+
   const data = await res.json();
+  if (!data.current_weather) {
+    throw new Error("Weather data is unavailable for that city.");
+  }
 
   //Return a weather object with temp, windSpeed, humidity, description
   return {
@@ -35,20 +41,23 @@ export const getWeatherLabel = (temperature) => {
     return "Hot";
   };
 
-// create a function that takes a city name and returns its latitude and longitude using the OpenWeather’s Geocoding API
 export async function getCityCoordinates(cityName) {
-  const apiKey = "demo"; // Replace with your OpenWeather API key
-  const url = `https://api.openweathermap.org/geo/1.0/direct?q=${cityName}&limit=1&appid=${apiKey}`;
+  const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(cityName)}&count=1&language=en&format=json`;
 
   const res = await fetch(url);
-  const data = await res.json();
+  if (!res.ok) {
+    throw new Error("Unable to find that city.");
+  }
 
-  if (data.length === 0) {
+  const data = await res.json();
+  const city = data.results?.[0];
+
+  if (!city) {
     throw new Error("City not found");
   }
 
   return {
-    lat: data[0].lat,
-    lon: data[0].lon
+    lat: city.latitude,
+    lon: city.longitude
   };
 }

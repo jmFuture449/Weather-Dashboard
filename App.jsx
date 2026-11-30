@@ -1,36 +1,45 @@
 import React, { useState } from "react";
-import { createId, fetchWeatherByCoords, getWeatherLabel } from "./utils";
+import {
+  createId,
+  fetchWeatherByCoords,
+  getCityCoordinates,
+} from "./utils";
 import WeatherCard from "./WeatherCard";
-
-const cityOptions = {
-  london: { name: "London", lat: 51.5074, lon: -0.1278 },
-  paris: { name: "Paris", lat: 48.8566, lon: 2.3522 },
-  tokyo: { name: "Tokyo", lat: 35.6895, lon: 139.6917 },
-  newyork: { name: "New York", lat: 40.7128, lon: -74.006 },
-  sydney: { name: "Sydney", lat: -33.8688, lon: 151.2093 },
-};
 
 export default function App() {
   const [cities, setCities] = useState([]);
-  const [selectedCity, setSelectedCity] = useState("");
+  const [cityName, setCityName] = useState("");
   const [unit, setUnit] = useState("metric");
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  const addCity = async () => {
-    if (!selectedCity) return;
+  const addCity = async (event) => {
+    event.preventDefault();
+    const name = cityName.trim();
+    if (!name) return;
 
-    const { name, lat, lon } = cityOptions[selectedCity];
-    const weather = await fetchWeatherByCoords(lat, lon, unit);
+    setIsLoading(true);
+    setError("");
 
-    const city = {
-      id: createId(),
-      name,
-      lat,
-      lon,
-      weather,
-    };
+    try {
+      const { lat, lon } = await getCityCoordinates(name);
+      const weather = await fetchWeatherByCoords(lat, lon, unit);
 
-    if (!cities.find((c) => c.name === name)) {
-      setCities([...cities, city]);
+      setCities((currentCities) => {
+        if (
+          currentCities.some(
+            (city) => city.name.toLowerCase() === name.toLowerCase()
+          )
+        ) {
+          return currentCities;
+        }
+        return [...currentCities, { id: createId(), name, lat, lon, weather }];
+      });
+      setCityName("");
+    } catch (requestError) {
+      setError(requestError.message || "Unable to load weather for that city.");
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -45,38 +54,30 @@ export default function App() {
     });
   };
 
-  // Create a new React component to display error messages
-  const ErrorMessage = ({ message }) => (
-    <div className="error-message">
-      <p>{message}</p>
-    </div>
-  );
-
-  // React component to show "City not found" message with red text
-  const CityNotFoundMessage = () => (
-    <div className="city-not-found">
-      <p>City not found</p>
-    </div>
-  );
-
   return (
     <div className="app-container">
       <h1>🌤️ Weather Dashboard</h1>
-      <div className="input-group">
-        <select
-          value={selectedCity}
-          onChange={(e) => setSelectedCity(e.target.value)}
-        >
-          <option value="">Select a city</option>
-          {Object.entries(cityOptions).map(([key, { name }]) => (
-            <option key={key} value={key}>
-              {name}
-            </option>
-          ))}
-        </select>
-        <button onClick={addCity}>Add City</button>
-        <button onClick={toggleUnit}>Toggle °C/°F</button>
-      </div>
+      <form className="input-group" onSubmit={addCity}>
+        <input
+          type="text"
+          value={cityName}
+          onChange={(event) => setCityName(event.target.value)}
+          placeholder="Enter a city name"
+          aria-label="City name"
+        />
+        <button type="submit" disabled={isLoading || !cityName.trim()}>
+          {isLoading ? "Loading..." : "Add City"}
+        </button>
+        <button type="button" onClick={toggleUnit}>
+          Toggle °C/°F
+        </button>
+      </form>
+
+      {error && (
+        <p className="city-not-found" role="alert">
+          {error}
+        </p>
+      )}
 
       <div className="cards-container">
         {cities.map((city) => (
