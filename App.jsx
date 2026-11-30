@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { createId, fetchWeatherByCoords } from "./utils";
+import { createId, fetchWeatherByCoords, getWeatherLabel } from "./utils";
 import WeatherCard from "./WeatherCard";
 
 const cityOptions = {
@@ -43,13 +43,6 @@ export default function App() {
         prev.map((c) => (c.id === city.id ? { ...c, weather: updatedWeather } : c))
       );
     });
-  };
-
-  // getWeatherLabel function goes here...
-  const getWeatherLabel = (temperature) => {
-    if (temperature < 15) return "Cold";
-    if (temperature < 30) return "Mild";
-    return "Hot";
   };
 
   // Create a new React component to display error messages

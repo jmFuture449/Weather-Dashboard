@@ -27,3 +27,10 @@ export function celsiusToFahrenheit(celsius) {
 export function fahrenheitToCelsius(fahrenheit) {
   return (fahrenheit - 32) * 5/9;
 }
+
+// getWeatherLabel function to return a label based on temperature
+export const getWeatherLabel = (temperature) => {
+    if (temperature < 15) return "Cold";
+    if (temperature < 30) return "Mild";
+    return "Hot";
+  };
