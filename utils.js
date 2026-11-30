@@ -36,9 +36,9 @@ export function fahrenheitToCelsius(fahrenheit) {
 
 // getWeatherLabel function to return a label based on temperature
 export const getWeatherLabel = (temperature) => {
-    if (temperature < 15) return "Cold";
-    if (temperature < 30) return "Mild";
-    return "Hot";
+    if (temperature < 15) return "Cold ❄️";
+    if (temperature < 30) return "Mild 🌤️";
+    return "Hot ☀️";
   };
 
 export async function getCityCoordinates(cityName) {
