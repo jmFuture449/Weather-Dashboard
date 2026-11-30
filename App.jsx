@@ -3,6 +3,7 @@ import {
   createId,
   fetchWeatherByCoords,
   getCityCoordinates,
+  toggleTemperatureUnit,
 } from "./utils";
 import WeatherCard from "./WeatherCard";
 
@@ -44,7 +45,7 @@ export default function App() {
   };
 
   const toggleUnit = () => {
-    const newUnit = unit === "metric" ? "imperial" : "metric";
+    const newUnit = toggleTemperatureUnit(unit);
     setUnit(newUnit);
     cities.forEach(async (city) => {
       const updatedWeather = await fetchWeatherByCoords(city.lat, city.lon, newUnit);

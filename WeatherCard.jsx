@@ -13,7 +13,7 @@ export default function WeatherCard({ city, unit }) {
       <h2>{name}</h2>
       <p>{weather.description}</p>
       <p>
-        🌡️ Temp: {weather.temp}° {unit === "metric" ? "C" : "F"} - {getWeatherLabel(weather.temp)}
+        🌡️ Temp: {weather.temp}° {unit === "metric" ? "C" : "F"} - {getWeatherLabel(weather.temp, unit)}
       </p>
       <p>💧 Humidity: {weather.humidity}%</p>
       <p>🌬️ Wind: {weather.windSpeed} m/s</p>

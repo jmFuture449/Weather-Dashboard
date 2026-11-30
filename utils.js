@@ -2,8 +2,13 @@ export function createId() {
   return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 }
 
+export function toggleTemperatureUnit(unit) {
+  return unit === "metric" ? "imperial" : "metric";
+}
+
 export async function fetchWeatherByCoords(lat, lon, unit = "metric") {
-  const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`;
+  const temperatureUnit = unit === "imperial" ? "fahrenheit" : "celsius";
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true&temperature_unit=${temperatureUnit}`;
 
   const res = await fetch(url);
   if (!res.ok) {
@@ -35,9 +40,10 @@ export function fahrenheitToCelsius(fahrenheit) {
 }
 
 // getWeatherLabel function to return a label based on temperature
-export const getWeatherLabel = (temperature) => {
-    if (temperature < 15) return "Cold ❄️";
-    if (temperature < 30) return "Mild 🌤️";
+export const getWeatherLabel = (temperature, unit = "metric") => {
+    const celsius = unit === "imperial" ? fahrenheitToCelsius(temperature) : temperature;
+    if (celsius < 15) return "Cold ❄️";
+    if (celsius < 30) return "Mild 🌤️";
     return "Hot ☀️";
   };
 
