@@ -9,14 +9,11 @@ export async function fetchWeatherByCoords(lat, lon, unit = "metric") {
   const res = await fetch(url);
   const data = await res.json();
 
-  const temp = data.current_weather.temperature;
-  const windSpeed = data.current_weather.windspeed;
-  const description = "Clear or cloudy"; // Simplified
-
+  //Return a weather object with temp, windSpeed, humidity, description
   return {
-    temp,
+    temp: data.current_weather.temperature,
+    windSpeed: data.current_weather.windspeed,
     humidity: 60, // demo fallback
-    windSpeed,
-    description,
+    description: "Clear or cloudy", // Simplified
   };
 }
