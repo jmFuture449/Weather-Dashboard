@@ -34,3 +34,21 @@ export const getWeatherLabel = (temperature) => {
     if (temperature < 30) return "Mild";
     return "Hot";
   };
+
+// create a function that takes a city name and returns its latitude and longitude using the OpenWeather’s Geocoding API
+export async function getCityCoordinates(cityName) {
+  const apiKey = "demo"; // Replace with your OpenWeather API key
+  const url = `https://api.openweathermap.org/geo/1.0/direct?q=${cityName}&limit=1&appid=${apiKey}`;
+
+  const res = await fetch(url);
+  const data = await res.json();
+
+  if (data.length === 0) {
+    throw new Error("City not found");
+  }
+
+  return {
+    lat: data[0].lat,
+    lon: data[0].lon
+  };
+}
