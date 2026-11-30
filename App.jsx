@@ -59,6 +59,13 @@ export default function App() {
     </div>
   );
 
+  // React component to show "City not found" message with red text
+  const CityNotFoundMessage = () => (
+    <div className="city-not-found">
+      <p>City not found</p>
+    </div>
+  );
+
   return (
     <div className="app-container">
       <h1>🌤️ Weather Dashboard</h1>
