@@ -45,6 +45,13 @@ export default function App() {
     });
   };
 
+  // getWeatherLabel function goes here...
+  const getWeatherLabel = (temperature) => {
+    if (temperature < 15) return "Cold";
+    if (temperature < 30) return "Mild";
+    return "Hot";
+  };
+
   return (
     <div className="app-container">
       <h1>🌤️ Weather Dashboard</h1>
