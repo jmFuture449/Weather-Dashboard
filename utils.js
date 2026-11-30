@@ -17,3 +17,13 @@ export async function fetchWeatherByCoords(lat, lon, unit = "metric") {
     description: "Clear or cloudy", // Simplified
   };
 }
+
+// Convert Celsius to Fahrenheit
+export function celsiusToFahrenheit(celsius) {
+  return (celsius * 9/5) + 32;
+}
+
+// Convert Fahrenheit to Celsius
+export function fahrenheitToCelsius(fahrenheit) {
+  return (fahrenheit - 32) * 5/9;
+}
