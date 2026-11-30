@@ -52,6 +52,13 @@ export default function App() {
     return "Hot";
   };
 
+  // Create a new React component to display error messages
+  const ErrorMessage = ({ message }) => (
+    <div className="error-message">
+      <p>{message}</p>
+    </div>
+  );
+
   return (
     <div className="app-container">
       <h1>🌤️ Weather Dashboard</h1>
